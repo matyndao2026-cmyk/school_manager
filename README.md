@@ -330,3 +330,5 @@ def student_detail(request, id):
 ```
 
 Si l'étudiant existe, sa page de détail s'affiche. Sinon, Django renvoie une erreur 404 (page introuvable).
+
+## MATY NDAW APD7

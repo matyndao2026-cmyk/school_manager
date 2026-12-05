@@ -3,12 +3,139 @@
 {% block title %}{{ title }} · School Manager{% endblock %}
 
 {% block content %}
-    <h1>{{ title }}</h1>
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
+<style>
+.teacher-container {
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 20px;
+}
 
-        <button type="submit">Enregistrer</button>
-    </form>
+.teacher-card {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.teacher-card h1 {
+    color: #14532D;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.teacher-description {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.teacher-card p {
+    margin-bottom: 20px;
+}
+
+.teacher-card label {
+    display: block;
+    font-weight: 600;
+    color: #14532D;
+    margin-bottom: 8px;
+}
+
+.teacher-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.teacher-card input:focus {
+    outline: none;
+    border-color: #15803D;
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+}
+
+.teacher-card ul.errorlist {
+    color: #dc2626;
+    font-size: 13px;
+    padding-left: 20px;
+}
+
+.teacher-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 15px;
+}
+
+.teacher-actions button,
+.teacher-actions a {
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-save {
+    background: #15803D;
+    color: white;
+}
+
+.btn-save:hover {
+    background: #166534;
+}
+
+.btn-back {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+@media (max-width: 600px) {
+    .teacher-card {
+        padding: 20px;
+    }
+
+    .teacher-actions {
+        flex-direction: column;
+    }
+
+    .teacher-actions a,
+    .teacher-actions button {
+        text-align: center;
+    }
+}
+</style>
+
+<div class="teacher-container">
+    <div class="teacher-card">
+
+        <h1>{{ title }}</h1>
+
+        <p class="teacher-description">
+            Renseignez les informations de l'enseignant.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="teacher-actions">
+                <a href="{% url 'teachers:teacher_list' %}" class="btn-back">
+                    Retour
+                </a>
+
+                <button type="submit" class="btn-save">
+                    Enregistrer
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
 {% endblock %}

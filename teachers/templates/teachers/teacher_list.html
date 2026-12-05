@@ -5,9 +5,12 @@
 {% block content %}
 
 <h1>Liste des enseignants</h1>
+
+{% if perms.teachers.add_teacher %}
 <a href="{% url 'teachers:create' %}" class="btn">
     + Ajouter un enseignant
 </a>
+{% endif %}
 
 <p>
     Nombre total : {{ teachers|length }} enseignant{{ teachers|length|pluralize }}
@@ -19,27 +22,38 @@
             <th>Prénom</th>
             <th>Nom</th>
             <th>Matière</th>
+            <th>Actions</th>
         </tr>
     </thead>
 
+    <tbody>
+        {% for teacher in teachers %}
+        <tr>
+            <td>{{ teacher.first_name }}</td>
+            <td>{{ teacher.last_name|upper }}</td>
+            <td>{{ teacher.subject }}</td>
+            <td>
 
-<tbody>
-    {% for teacher in teachers %}
-    <tr>
-        <td>{{ teacher.first_name }}</td>
-        <td>{{ teacher.last_name|upper }}</td>
-        <td>{{ teacher.subject }}</td>
-    </tr>
-    {% empty %}
-    <tr>
-        <td colspan="3">Aucun enseignant enregistré.</td>
-    </tr>
-    {% endfor %}
-</tbody>
+                {% if perms.teachers.change_teacher %}
+                <a href="{% url 'teachers:update' teacher.id %}" class="btn">
+                    Modifier
+                </a>
+                {% endif %}
 
+                {% if perms.teachers.delete_teacher %}
+                <a href="{% url 'teachers:delete' teacher.id %}" class="btn">
+                    Supprimer
+                </a>
+                {% endif %}
 
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Aucun enseignant enregistré.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
 </table>
 
 {% endblock %}
-
-

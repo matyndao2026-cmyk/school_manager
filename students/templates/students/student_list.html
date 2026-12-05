@@ -3,11 +3,14 @@
 {% block content %}
 
 <h1>Liste des étudiants</h1>
+
+{% if perms.students.add_student %}
 <p>
     <a href="{% url 'students:create' %}">
         + Inscrire un étudiant
     </a>
 </p>
+{% endif %}
 
 <form method="get">
     <input type="text" name="q" value="{{ query }}" placeholder="Nom ou prénom">
@@ -24,6 +27,7 @@
             <th>E-mail</th>
             <th>Statut</th>
             <th>Détails</th>
+            <th>Actions</th>
         </tr>
     </thead>
 
@@ -51,10 +55,23 @@
                     Voir les détails
                 </a>
             </td>
+            <td>
+                {% if perms.students.change_student %}
+                <a href="{% url 'students:update' student.id %}">
+                    Modifier
+                </a>
+                {% endif %}
+
+                {% if perms.students.delete_student %}
+                <a href="{% url 'students:delete' student.id %}">
+                    Supprimer
+                </a>
+                {% endif %}
+            </td>
         </tr>
         {% empty %}
         <tr>
-            <td colspan="7">Aucun étudiant trouvé.</td>
+            <td colspan="8">Aucun étudiant trouvé.</td>
         </tr>
         {% endfor %}
     </tbody>

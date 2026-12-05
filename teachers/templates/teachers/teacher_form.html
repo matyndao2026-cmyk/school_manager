@@ -1,35 +1,201 @@
 {% extends "base.html" %}
 
-{% block title %}Ajouter un enseignant{% endblock %}
+{% block title %}{{ title }} · School Manager{% endblock %}
 
 {% block content %}
 
-<h1>Ajouter un enseignant</h1>
+<style>
+.teacher-page {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 20px;
+}
 
-<form method="POST">
-    {% csrf_token %}
+.teacher-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+}
 
-    <p>
-        <label>Prénom :</label>
-        {{ form.first_name }}
-    </p>
+/* EN-TÊTE */
+.teacher-header {
+    background: white;
+    color: #14532D;
+    padding: 35px 35px 10px;
+    text-align: center;
+}
 
-    <p>
-        <label>Nom :</label>
-        {{ form.last_name }}
-    </p>
+.teacher-header h1 {
+    color: #14532D;
+    margin: 0 0 10px;
+    font-size: 28px;
+}
 
-    <p>
-        <label>Email :</label>
-        {{ form.email }}
-    </p>
+.teacher-header p {
+    color: #777;
+    margin-bottom: 20px;
+}
 
-    <p>
-        <label>Matière :</label>
-        {{ form.subject }}
-    </p>
+.teacher-body {
+    padding: 40px;
+}
 
-    <button type="submit">Enregistrer</button>
-</form>
+.teacher-field {
+    margin-bottom: 24px;
+}
+
+.teacher-field label {
+    display: block;
+    font-weight: 600;
+    color: #14532D;
+    margin-bottom: 9px;
+}
+
+.teacher-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border: 1px solid #D1D5DB;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+.teacher-field input:focus {
+    border-color: #22A06B;
+    box-shadow: 0 0 0 3px rgba(34,160,107,0.15);
+}
+
+.teacher-hint {
+    color: #6B7280;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.teacher-error {
+    color: #DC2626;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.teacher-errors {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.teacher-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.teacher-btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.teacher-btn-back {
+    background: #F3F4F6;
+    color: #374151;
+}
+
+.teacher-btn-save {
+    background: #15803D;
+    color: white;
+}
+
+.teacher-btn-save:hover {
+    background: #166534;
+}
+
+@media (max-width: 600px) {
+    .teacher-body {
+        padding: 25px 20px;
+    }
+
+    .teacher-actions {
+        flex-direction: column;
+    }
+
+    .teacher-btn {
+        text-align: center;
+    }
+}
+</style>
+
+<div class="teacher-page">
+    <div class="teacher-card">
+
+        <div class="teacher-header">
+            <h1>{{ title }}</h1>
+            <p>Renseignez les informations de l'enseignant.</p>
+        </div>
+
+        <div class="teacher-body">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="teacher-errors">
+                        <strong>Veuillez corriger les erreurs suivantes :</strong>
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="teacher-field">
+                    <label for="{{ form.first_name.id_for_label }}">Prénom</label>
+                    {{ form.first_name }}
+                    <div class="teacher-error">{{ form.first_name.errors }}</div>
+                </div>
+
+                <div class="teacher-field">
+                    <label for="{{ form.last_name.id_for_label }}">Nom</label>
+                    {{ form.last_name }}
+                    <div class="teacher-error">{{ form.last_name.errors }}</div>
+                </div>
+
+                <div class="teacher-field">
+                    <label for="{{ form.email.id_for_label }}">Adresse e-mail professionnelle</label>
+                    {{ form.email }}
+                    <div class="teacher-hint">
+                        Adresse se terminant par @isepat.edu.sn
+                    </div>
+                    <div class="teacher-error">{{ form.email.errors }}</div>
+                </div>
+
+                <div class="teacher-field">
+                    <label for="{{ form.subject.id_for_label }}">Matière enseignée</label>
+                    {{ form.subject }}
+                    <div class="teacher-error">{{ form.subject.errors }}</div>
+                </div>
+
+                <div class="teacher-actions">
+                    <a href="{% url 'teachers:teacher_list' %}" class="teacher-btn teacher-btn-back">
+                        Retour
+                    </a>
+
+                    <button type="submit" class="teacher-btn teacher-btn-save">
+                        Enregistrer l'enseignant
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
 
 {% endblock %}

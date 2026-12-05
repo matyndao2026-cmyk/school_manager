@@ -10,17 +10,31 @@
     <header>
         <h2>School Manager</h2>
 
-        <nav>
-            <a href="{% url 'pages:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Accueil</a>
+       <nav>
+        <a href="{% url 'pages:home' %}">Accueil</a>
 
-            <a href="{% url 'students:student_list' %}" class="{% if request.resolver_match.url_name == 'student_list' %}active{% endif %}">Étudiants</a>
+        {% if perms.students.view_student %}
+        <a href="{% url 'students:student_list' %}">Étudiants</a>
+        {% endif %}
 
-            <a href="{% url 'teachers:teacher_list' %}" class="{% if request.resolver_match.url_name == 'teacher_list' %}active{% endif %}">Enseignants</a>
+       {% if perms.teachers.view_teacher %}
+    <a href="{% url 'teachers:teacher_list' %}">Enseignants</a>
+    <a href="{% url 'teachers:course_list' %}">Cours</a>
+    {% endif %}
 
-            <a href="{% url 'pages:about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">À propos</a>
+    <a href="{% url 'pages:about' %}">À propos</a>
 
-            <a href="{% url 'teachers:course_list' %}" class="{% if request.resolver_match.url_name == 'course_list' %}active{% endif %}">Cours</a>
-        </nav>
+    {% if user.is_authenticated %}
+        <span>Bienvenue {{ user.username }}</span>
+
+        <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Déconnexion</button>
+        </form>
+    {% else %}
+        <a href="{% url 'accounts:login' %}">Connexion</a>
+    {% endif %}
+</nav>
     </header>
 
     <main>
